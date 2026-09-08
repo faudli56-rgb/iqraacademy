@@ -463,7 +463,7 @@ function renderCourses(courses) {
                 <span class="font-bold text-[#0B1F4D] truncate w-1/3">${escapeHTML(c.title)}</span>
                 <div class="flex gap-1">
                     <button onclick="openDetailsModal('${escapeHTML(c.title)}', event)" class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded shadow-sm transition">التفاصيل</button>
-                    <button onclick="openEditCourseModal('${c.id}', '${c.title.replace(/'/g, "\\'")}', '${c.trainer}', '${c.duration}', '${c.fee}', '${c.category}', '${c.discount || ''}', '${c.link || ''}')" class="bg-emerald-600 text-white px-2 py-1 rounded shadow-sm">تعديل</button>
+                    <button onclick="openEditCourseModal('${c.id}', '${c.title.replace(/'/g, "\\'")}', '${c.trainer}', '${c.duration}', '${c.fee}', '${c.category}', '${c.discount || ''}', '${c.link || ''}', '${c.templateId || ''}')" class="bg-emerald-600 text-white px-2 py-1 rounded shadow-sm">تعديل</button>
                     <button onclick="deleteCourse('${c.id}')" class="bg-rose-500 text-white px-2 py-1 rounded shadow-sm">حذف</button>
                 </div>
             </div>`);
@@ -1150,14 +1150,15 @@ async function handleAddCourse(e) {
     var fileInput = document.getElementById('adm-course-img');
     
     var sendData = async function(base64Img) {
-        var data = {
+       var data = {
             title: document.getElementById('adm-course-title').value,
             trainer: document.getElementById('adm-course-trainer').value,
             fee: document.getElementById('adm-course-fee').value,
-            discount: document.getElementById('adm-course-discount').value, // الحقل الجديد
+            discount: document.getElementById('adm-course-discount').value,
             category: document.getElementById('adm-course-cat').value,
             duration: document.getElementById('adm-course-duration').value,
             link: document.getElementById('adm-course-link').value,
+            templateId: document.getElementById('adm-course-template') ? document.getElementById('adm-course-template').value : '',
             image: base64Img
         };
         
@@ -1230,7 +1231,7 @@ async function deleteNews(title) {
 // دوال تعديل الدورات
 // ==========================================
 
-function openEditCourseModal(id, title, trainer, dur, fee, cat, discount, link) {
+function openEditCourseModal(id, title, trainer, dur, fee, cat, discount, link, templateId) {
     document.getElementById('edit-course-id').value = id;
     document.getElementById('edit-title').value = title;
     document.getElementById('edit-trainer').value = trainer;
@@ -1239,6 +1240,7 @@ function openEditCourseModal(id, title, trainer, dur, fee, cat, discount, link) 
     document.getElementById('edit-cat').value = cat;
     document.getElementById('edit-discount').value = discount || '';
     document.getElementById('edit-course-link').value = link || '';
+    document.getElementById('edit-course-template').value = templateId || '';
     document.getElementById('edit-course-modal').classList.remove('hidden');
 }
 
