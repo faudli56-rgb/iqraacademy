@@ -1253,6 +1253,7 @@ async function submitCourseEdit() {
         fee: document.getElementById('edit-fee').value,
         discount: document.getElementById('edit-discount').value,
         link: document.getElementById('edit-course-link').value,
+        templateId: document.getElementById('edit-course-template') ? document.getElementById('edit-course-template').value : '',
         category: document.getElementById('edit-cat').value
     };
     
