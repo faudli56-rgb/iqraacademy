@@ -9,7 +9,7 @@
 // إعدادات الاتصال
 // ==========================================
 
-const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbx51syLRrRu0JrDhhgaySviP0hOp0yOhe-ymywoVb_nF2O2Gt2B-2AclzzL6fjRUzTu/exec';
+const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbxYZIl_x8XtLpf5rVLsLJaf6DrAyY2hFQTyfkcUIK_f4ovnd8xXniBV3NifVy8at7wGJA/exec';
 
 // ==========================================
 // الدالة الأساسية للاتصال بالـ API (مع الجدار الناري)
