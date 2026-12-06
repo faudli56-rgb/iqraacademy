@@ -549,11 +549,9 @@ async function handleNewRegistration(e) {
     submitBtn.innerText = 'جاري التسجيل والربط...';
     submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
 
-    // 💡 توليد رقم عشوائي من 4 خانات (بين 1000 و 9999)
-    var randomNum = Math.floor(1000 + Math.random() * 9000); 
-    // 💡 التنسيق الجديد المطلق: IQR متبوعة بمسافة ثم الرقم (مثال: IQR 1001)
-    var generatedOrderID = "IQR " + randomNum; 
-
+    // رقم الطالب سيُنشأ تلقائياً من قاعدة البيانات
+var generatedOrderID = "";
+    
     // تضمين الرقم المولد ضمن البيانات المرسلة للسيرفر
     var studentData = {
         orderID: generatedOrderID, 
@@ -574,6 +572,7 @@ async function handleNewRegistration(e) {
         const res = await registerTraineeFinal(studentData);
         
         if(res && res.success) {
+            generatedOrderID = res.orderID;
             var formChildren = document.getElementById('registration-form').children;
             for (var i = 0; i < formChildren.length; i++) {
                  if (formChildren[i].id !== 'successMessage') { formChildren[i].style.display = 'none'; }
